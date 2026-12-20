@@ -180,3 +180,21 @@ body{
     max-width:none !important;
   }
 }
+
+/* Birthday Party Pop game */
+.party-game{padding:16px;background:rgba(3,9,18,.38);border:1px solid rgba(222,184,112,.18)}
+.party-game-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#d7bd8b;font-size:11px;letter-spacing:.4px;margin-bottom:12px}
+.party-game-top strong{color:#f6d99e;font-size:14px}
+.party-arena{height:260px;position:relative;overflow:hidden;border:1px solid rgba(222,184,112,.24);border-radius:12px;background:radial-gradient(ellipse at 50% 100%,rgba(54,83,111,.42),transparent 70%),linear-gradient(145deg,#14263a,#0b1524);touch-action:manipulation}
+.party-start,.party-result{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center;padding:18px;color:#f1dfbb}
+.party-start>span{font-size:48px;animation:partyBob 1.8s ease-in-out infinite}
+.party-start strong,.party-result strong{font:500 22px var(--serif)}
+.party-start small{color:#aab8c8;font-size:12px}
+.party-play{margin-top:8px;padding:12px 20px;border:1px solid #e8c47f;background:#e8c47f;color:#142033;font-size:10px;letter-spacing:1.5px;font-weight:700;cursor:pointer}
+.party-target{position:absolute;width:68px;height:68px;border:1px solid rgba(255,226,171,.75);border-radius:20px;background:linear-gradient(145deg,#f5dca7,#e8bd72);box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:35px;cursor:pointer;transform:translate(-50%,-50%);transition:transform .12s;touch-action:manipulation}
+.party-target:active{transform:translate(-50%,-50%) scale(.86)}
+.party-result{background:rgba(7,15,27,.84)}
+.party-result span{font-size:42px}
+.party-result p{color:#b9c5d2;font-size:12px;line-height:1.6;margin:0}
+@keyframes partyBob{50%{transform:translateY(-8px) rotate(5deg)}}
+@media(max-width:420px){.party-arena{height:235px}.party-game{padding:12px}.party-game-top{font-size:10px}}
