@@ -198,3 +198,14 @@ body{
 .party-result p{color:#b9c5d2;font-size:12px;line-height:1.6;margin:0}
 @keyframes partyBob{50%{transform:translateY(-8px) rotate(5deg)}}
 @media(max-width:420px){.party-arena{height:235px}.party-game{padding:12px}.party-game-top{font-size:10px}}
+
+/* Ensure hidden game layers are actually removed from hit-testing */
+#partyGame [hidden],
+#partyGame .party-start[hidden],
+#partyGame .party-result[hidden],
+#partyGame .party-target[hidden]{
+  display:none !important;
+}
+#partyStart{z-index:2;pointer-events:auto}
+#partyTarget{z-index:3;pointer-events:auto}
+#partyResult{z-index:4;pointer-events:none}
