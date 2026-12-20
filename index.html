@@ -97,21 +97,28 @@
   <p class="section-subtitle">Two tiny games, made for smiles — always kind, always respectful.</p>
   <div class="games-grid">
     <article class="game-card">
-      <div class="game-number">01 / PARTY POP</div><div class="game-symbol">🎉</div>
-      <h3>Catch the celebration!</h3>
-      <p>Quick fingers, big smiles! Tap the birthday treats as they pop up. How many can you catch in 20 seconds?</p>
-      <div class="party-game" id="partyGame">
-        <div class="party-game-top"><span>⏱ <strong id="partyTime">20</strong>s left</span><span>⭐ <strong id="partyScore">0</strong> points</span><span>🔥 <strong id="partyCombo">0</strong> combo</span></div>
-        <div class="party-arena" id="partyArena">
-          <div class="party-start" id="partyStart"><span>🎂</span><strong>Ready, set, celebrate!</strong><small>Catch as many treats as you can.</small><button type="button" class="party-play" id="partyPlay">LET’S PLAY ✨</button></div>
-          <button type="button" class="party-target" id="partyTarget" aria-label="Catch the birthday treat" hidden>🧁</button>
-          <div class="party-result" id="partyResult" hidden></div>
+      <div class="game-number">01 / THE CELEBRATION WHEEL</div><div class="game-symbol">✨</div>
+      <h3>A little spin. A lot of appreciation.</h3>
+      <p>Spin the wheel and discover a thoughtful way to celebrate our Captain Cool. Every turn is about gratitude, good memories and team spirit.</p>
+      <div class="party-game wheel-game" id="partyGame">
+        <div class="wheel-intro"><span>🎉</span><strong>Ready for a celebration?</strong><small>One spin brings one feel-good moment.</small></div>
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <div class="celebration-wheel" id="celebrationWheel" role="img" aria-label="Celebration wheel with eight appreciation moments">
+            <span class="wheel-center">CC</span>
+          </div>
         </div>
-        <p class="game-feedback" id="partyFeedback" aria-live="polite">Every tap brings another reason to celebrate!</p>
-        <button class="game-reset" type="button" id="partyAgain">RESTART GAME ↻</button>
+        <div class="wheel-outcome" id="wheelOutcome" aria-live="polite">
+          <span class="outcome-kicker">YOUR CELEBRATION MOMENT</span>
+          <strong id="wheelTitle">The floor is yours!</strong>
+          <p id="wheelDescription">Give the wheel a spin to reveal a thoughtful team moment.</p>
+        </div>
+        <button class="party-play wheel-spin" type="button" id="partyPlay">SPIN THE WHEEL ✨</button>
+        <button class="game-reset wheel-reset" type="button" id="partyAgain">SPIN AGAIN ↻</button>
+        <p class="game-feedback" id="partyFeedback" aria-live="polite">No dares, no pressure — just fun, warmth and appreciation.</p>
       </div>
     </article>
-    <article class="game-card quiz-card">
+<article class="game-card quiz-card">
       <div class="game-number">02 / THE APPRECIATION QUIZ</div><div class="game-symbol">♡</div>
       <h3>Pick the Captain Cool quality</h3><p>A cheerful little quiz about the qualities we celebrate most.</p>
       <div class="quiz-box" id="kindnessQuiz">
