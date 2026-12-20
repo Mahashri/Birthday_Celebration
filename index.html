@@ -1,89 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101a2c">
-  <meta name="description" content="A Christmas and birthday celebration for our Captain Cool — December 25.">
-  <title>Captain Cool | Christmas Birthday Celebration</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="A grand Christmas birthday celebration for Naveen Anna — our Captain Cool.">
+  <title>For Naveen Anna — The Captain Cool Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <nav class="nav">
-    <a class="brand" href="#home">A CELEBRATION OF YOU ✦</a>
-    <div class="nav-links"><a href="#tribute">OUR WORDS</a><a href="#party">THE PARTY</a></div>
-  </nav>
-
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="topline"><span>✦ A NIGHT TO CELEBRATE ✦</span><span>DECEMBER 25 · CHRISTMAS EDITION</span></div>
   <header class="hero" id="home">
-    <div class="hero-copy">
-      <p class="eyebrow">A little Christmas magic · A very big birthday</p>
-      <h1>Happy Birthday,<span>Captain Cool.</span></h1>
-      <p class="lead">To our Manager, Mentor, Brother, Guide and Well-wisher — thank you for leading with calm, inspiring us to grow, and always having our backs. This Christmas, the celebration is all about you, Anna!</p>
-      <div class="date-pill">🎄 DECEMBER 25 <span>•</span> 🎂 BIRTHDAY EDITION</div>
-      <a class="gold-button" href="#tribute">LET THE CELEBRATION BEGIN ↓</a>
-    </div>
-    <div class="portrait-wrap">
-      <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
-      <img class="portrait" src="assets/anna-photo-placeholder.svg" alt="Birthday celebrant">
-      <div class="photo-label">OUR ONE & ONLY CAPTAIN COOL 😎</div>
-    </div>
+    <nav class="nav"><a class="brand" href="#home"><span class="brand-mark">N</span><span>THE CAPTAIN COOL CELEBRATION</span></a><div class="nav-links"><a href="#tribute">THE TRIBUTE</a><a href="#moments">WHY YOU MATTER</a><a href="#wishes">WISHES</a></div><a class="nav-cta" href="#wishes">MAKE A WISH <span>↗</span></a></nav>
+    <main class="hero-layout">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A CHRISTMAS DAY BIRTHDAY SPECIAL</div>
+        <p class="overline">FOR SOMEONE TRULY EXTRAORDINARY</p>
+        <h1>Happy Birthday,<br><em>Captain Cool.</em></h1>
+        <p class="hero-description">To our Manager, Mentor, Brother, Guide and Well-wisher — today, the spotlight belongs to you. Thank you for leading with calm, lifting others with kindness, and making every journey better.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#tribute">EXPLORE THE TRIBUTE <span>↓</span></a><a class="text-link" href="#moments">A NOTE FROM YOUR TEAM <span>↗</span></a></div>
+        <div class="hero-meta"><span>✧ DECEMBER 25, 2026</span><span class="meta-dot"></span><span>MADE WITH RESPECT & LOVE</span></div>
+      </div>
+      <div class="portrait-stage reveal">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="portrait-frame"><div class="portrait-inner"><img src="assets/Naveen.jpg" alt="Naveen Anna — our Captain Cool" fetchpriority="high"></div><div class="portrait-shine"></div></div>
+        <div class="portrait-caption"><span class="caption-star">✦</span><span><small>THE ONE & ONLY</small><strong>NAVEEN ANNA</strong></span><span class="caption-number">07</span></div>
+        <span class="floating-star star-a">✧</span><span class="floating-star star-b">✦</span><span class="floating-star star-c">✧</span>
+      </div>
+    </main>
+    <a class="scroll-cue" href="#countdown"><span></span> SCROLL TO CELEBRATE</a>
   </header>
 
-  <section class="countdown-section">
-    <p class="eyebrow dark-eyebrow">THE BIG DAY IS ALMOST HERE</p>
-    <h2>Christmas morning. Birthday magic.</h2>
-    <p class="countdown-caption">Counting down to December 25, 2026</p>
-    <div class="timer" aria-label="Countdown to birthday">
-      <div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
-      <div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
-      <div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
-      <div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+  <section class="countdown" id="countdown">
+    <div class="section-kicker">THE BIG DAY</div><h2>One special day. <em>A thousand reasons to celebrate.</em></h2>
+    <p class="section-subtitle">Christmas lights, birthday wishes, and the people who make life meaningful.</p>
+    <div class="timer" aria-label="Countdown to December 25, 2026">
+      <div class="time-unit"><strong id="days">00</strong><span>DAYS</span></div><i>:</i><div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div><i>:</i><div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div><i>:</i><div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+    <div class="countdown-foot"><span>✦</span> COUNTING DOWN TO THE CELEBRATION <span>✦</span></div>
+  </section>
+
+  <section class="tribute section-wrap" id="tribute">
+    <div class="section-kicker">MORE THAN A TITLE</div><h2>Five roles. <em>One remarkable person.</em></h2>
+    <p class="section-subtitle">Some people lead a team. The rare ones inspire a family. You have always been both.</p>
+    <div class="role-grid">
+      <article class="role-card"><span class="role-icon">♜</span><span class="role-index">01 / LEADERSHIP</span><h3>Our Manager</h3><p>Leading with clarity, confidence and trust.</p></article>
+      <article class="role-card"><span class="role-icon">✧</span><span class="role-index">02 / GROWTH</span><h3>Our Mentor</h3><p>Helping us learn, improve and believe in ourselves.</p></article>
+      <article class="role-card featured"><span class="role-icon">♡</span><span class="role-index">03 / BOND</span><h3>Our Brother</h3><p>Standing beside us with genuine care and support.</p></article>
+      <article class="role-card"><span class="role-icon">⌁</span><span class="role-index">04 / DIRECTION</span><h3>Our Guide</h3><p>Showing the way, especially when the path feels hard.</p></article>
+      <article class="role-card"><span class="role-icon">✦</span><span class="role-index">05 / KINDNESS</span><h3>Our Well-wisher</h3><p>Always wishing the best for everyone around you.</p></article>
     </div>
   </section>
 
-  <section class="section roles-section">
-    <p class="eyebrow">MORE THAN A TITLE</p>
-    <h2>Five roles. One incredible Anna.</h2>
-    <p class="intro">Some people make a difference in our work. A rare few make a difference in our lives. You do both — every single day.</p>
-    <div class="roles-grid">
-      <article class="role-card"><span>🧭</span><h3>Our Manager</h3></article>
-      <article class="role-card"><span>💡</span><h3>Our Mentor</h3></article>
-      <article class="role-card"><span>🤝</span><h3>Our Brother</h3></article>
-      <article class="role-card"><span>🌟</span><h3>Our Guide</h3></article>
-      <article class="role-card"><span>❤️</span><h3>Our Well-wisher</h3></article>
-    </div>
+  <section class="quote-section" id="moments">
+    <div class="quote-ornament">“</div><div class="section-kicker">A MESSAGE FROM YOUR PEOPLE</div>
+    <blockquote>Your guidance gives us confidence. Your patience gives us room to grow. Your support reminds us that no challenge is too big when we face it together.</blockquote>
+    <p class="quote-signoff">THANK YOU FOR BEING YOU, ANNA.</p><div class="quote-rule"><span>✦</span></div>
   </section>
 
-  <section class="section tribute-section" id="tribute">
-    <p class="eyebrow">A NOTE FROM YOUR PEOPLE</p>
-    <blockquote>“Your guidance gives us confidence, your patience helps us learn, and your support makes every challenge feel possible. Keep inspiring us, Anna. We are lucky to have you!”</blockquote>
-    <p class="signature">WITH RESPECT, LOVE & GRATITUDE</p>
+  <section class="wishes section-wrap" id="wishes">
+    <div class="section-kicker">A WISH FOR YOUR NEXT CHAPTER</div><h2>May the year ahead be <em>your finest yet.</em></h2>
+    <p class="section-subtitle">More joy. More milestones. More memories. And all the happiness you bring to others, returned to you many times over.</p>
+    <div class="wish-panel"><div class="wish-glow"></div><div class="wish-topline">A LITTLE SOMETHING FROM ALL OF US</div><div class="wish-icon">✧</div><h3>Merry Christmas<br><em>& Happy Birthday, Anna!</em></h3><p>May good health, peace, success and laughter follow you through every season. Keep inspiring us, keep smiling, and keep being our Captain Cool.</p><button id="surpriseButton" class="button button-gold" type="button">REVEAL YOUR SURPRISE <span>✦</span></button><p id="surpriseMessage" class="surprise-message" hidden>Here's to another year of great memories, meaningful moments and wonderful achievements. With admiration and heartfelt wishes — your team. ❤️</p></div>
   </section>
-
-  <section class="section party-section" id="party">
-    <p class="eyebrow dark-eyebrow">THE DREAM BIRTHDAY PARTY</p>
-    <h2>One cake. Two celebrations. Legendary company.</h2>
-    <p class="intro">A little festive imagination for the big day: Anna at the centre, the whole gang cheering, and a special cricket legend joining the cake-cutting moment!</p>
-    <div class="party-scene">
-      <p class="scene-heading">THE CAPTAIN COOL CHRISTMAS BIRTHDAY BASH</p>
-      <div class="party-people">
-        <div class="party-person team-person"><div class="hair"></div><div class="head"></div><div class="body"></div><p>THE TEAM</p></div>
-        <div class="cake" aria-label="Birthday cake"><div class="cake-top">🕯️</div><div class="cake-base">HAPPY BIRTHDAY</div></div>
-        <div class="party-person dhoni-person"><div class="hair"></div><div class="head"></div><div class="body"></div><p>MS DHONI · #7</p></div>
-        <div class="party-person anna-person"><div class="hair"></div><div class="head"></div><div class="body"></div><p>ANNA</p></div>
-      </div>
-      <p class="scene-note">A fun, imagined fan-celebration scene — with MS Dhoni as the special guest!</p>
-    </div>
-    <button class="surprise-button" id="surpriseButton" type="button">🎁 OPEN YOUR BIRTHDAY SURPRISE</button>
-    <p class="surprise-message" id="surpriseMessage" hidden>Merry Christmas and the happiest birthday, Anna! May your year be filled with good health, great happiness, exciting achievements and countless reasons to smile. Stay cool, keep leading, and keep being you. ❤️</p>
-  </section>
-
-  <footer class="footer">
-    <p class="footer-title">🎄 Merry Christmas & Happy Birthday! 🎂</p>
-    <p>DECEMBER 25 · CELEBRATING OUR CAPTAIN COOL</p>
-    <p class="footer-small">Made with admiration, gratitude and lots of birthday cheer.</p>
-  </footer>
+  <footer class="footer"><div class="footer-brand">✦ CAPTAIN COOL ✦</div><p>MADE WITH GRATITUDE, ADMIRATION & A WHOLE LOT OF LOVE.</p><div class="footer-bottom"><span>CHRISTMAS DAY · DECEMBER 25, 2026</span><a href="#home">BACK TO TOP ↑</a></div></footer>
   <script src="script.js"></script>
-</body>
-</html>
+</body></html>
