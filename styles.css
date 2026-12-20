@@ -209,3 +209,28 @@ body{
 #partyStart{z-index:2;pointer-events:auto}
 #partyTarget{z-index:3;pointer-events:auto}
 #partyResult{z-index:4;pointer-events:none}
+
+
+/* Captain Cool appreciation wheel */
+.wheel-game{display:flex;align-items:center;flex-direction:column;gap:14px;padding:18px 14px 20px}
+.wheel-intro{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.wheel-intro>span{font-size:28px}
+.wheel-intro strong{font:500 21px var(--serif);color:#f1dfbb}
+.wheel-intro small{font-size:12px;color:#aebccc}
+.wheel-stage{position:relative;width:min( min(76vw,310px),100%);aspect-ratio:1;margin:8px auto 2px;padding:9px;border-radius:50%;background:linear-gradient(145deg,#f2d69e,#98703e);box-shadow:0 12px 34px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.28)}
+.celebration-wheel{position:relative;width:100%;height:100%;border-radius:50%;border:4px solid #f6e4bd;overflow:hidden;transition:transform 4.1s cubic-bezier(.12,.72,.12,1);box-shadow:inset 0 0 0 1px rgba(12,24,38,.45)}
+.wheel-pointer{position:absolute;z-index:5;top:-9px;left:50%;transform:translateX(-50%);font-size:29px;line-height:1;color:#fff0c9;text-shadow:0 2px 5px #000}
+.wheel-center{position:absolute!important;z-index:3;left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0c1a2b;border:3px solid #f2d69e;color:#f5dba6;font:600 16px var(--serif);box-shadow:0 2px 12px #07111e}
+.wheel-label{position:absolute;left:50%;top:50%;width:76px;margin-left:-38px;margin-top:-10px;text-align:center;font-size:8px;font-weight:700;letter-spacing:.65px;color:#132236;transform:rotate(var(--angle)) translateY(-105px);transform-origin:center;pointer-events:none}
+.wheel-label-1,.wheel-label-3,.wheel-label-5,.wheel-label-7{color:#f7e7c6}
+.wheel-label-0{--angle:22.5deg}.wheel-label-1{--angle:67.5deg}.wheel-label-2{--angle:112.5deg}.wheel-label-3{--angle:157.5deg}.wheel-label-4{--angle:202.5deg}.wheel-label-5{--angle:247.5deg}.wheel-label-6{--angle:292.5deg}.wheel-label-7{--angle:337.5deg}
+.wheel-outcome{width:100%;max-width:440px;min-height:112px;padding:16px 14px;text-align:center;border:1px solid rgba(222,184,112,.35);background:rgba(3,9,18,.38);display:flex;flex-direction:column;justify-content:center;gap:7px}
+.outcome-kicker{font-size:9px;letter-spacing:1.7px;color:#d9bd89}
+.wheel-outcome strong{font:500 22px var(--serif);color:#f3dfb9}
+.wheel-outcome p{margin:0;color:#b8c5d3;font-size:13px;line-height:1.6}
+.wheel-spin{width:min(100%,280px);padding:15px 20px;font-size:11px;letter-spacing:1.7px}
+.wheel-spin:disabled,.wheel-reset:disabled{opacity:.55;cursor:wait}
+.wheel-reset{width:min(100%,220px);margin:0}
+.wheel-game .game-feedback{margin:0;text-align:center;font-size:12px}
+@media(max-width:420px){.wheel-game{padding:15px 10px}.wheel-stage{width:min(76vw,285px)}.wheel-label{transform:rotate(var(--angle)) translateY(-94px);font-size:7px}.wheel-center{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.celebration-wheel{transition:none}}
