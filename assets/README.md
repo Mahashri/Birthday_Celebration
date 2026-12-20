@@ -1,9 +1,5 @@
-# Birthday portrait asset
+# Assets
 
-Place the birthday celebrant's portrait in this folder and name it:
+- `Naveen.jpg` — the birthday celebrant's portrait used in the hero section.
 
-`anna-photo.jpg`
-
-The website references it from `index.html` using the relative path `assets/anna-photo.jpg`.
-
-Use an image you have permission to publish. A portrait around 700–1000 pixels tall, saved as an optimized JPEG, is recommended for quick loading.
+Keep this filename unchanged when replacing the portrait, or update the image path in `index.html`.
