@@ -41,3 +41,4 @@ Then visit `http://localhost:8000`.
 Open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 
 Made with respect, gratitude and birthday cheer. ❤️
+
