@@ -11,6 +11,48 @@ const button=document.getElementById("surpriseButton"),message=document.getEleme
 if(button&&message)button.addEventListener("click",()=>{message.hidden=false;button.textContent="A WISH FROM THE HEART ✦";button.disabled=true;message.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
 })();
 
+/* Appreciation quiz — restore answer selection and next-question flow */
+(() => {
+  "use strict";
+  const quiz=document.getElementById("kindnessQuiz");
+  if(!quiz)return;
+  const questions=[
+    {q:"What makes a leader truly memorable?",a:["Having all the answers","Helping others grow with confidence","Being the team’s biggest cheerleader ✨"],correct:1,why:"Exactly — great leaders make room for others to shine."},
+    {q:"What turns a team into a close-knit family?",a:["Listening and showing care","Celebrating every little win together","Sharing a laugh and helping each other"],correct:0,why:"Yes! Small acts of care build the strongest bonds."},
+    {q:"What is the best birthday gift for someone who inspires us?",a:["A day full of smiles","A sincere thank-you and good wishes","A little celebration with the whole team"],correct:1,why:"Perfect. Gratitude, happiness and a day full of smiles."}
+  ];
+  let current=0,score=0,answered=false;
+  const step=document.getElementById("quizStep"),scoreEl=document.getElementById("quizScore"),question=document.getElementById("quizQuestion"),options=document.getElementById("quizOptions"),feedback=document.getElementById("quizFeedback"),next=document.getElementById("quizNext");
+  if(!step||!scoreEl||!question||!options||!feedback||!next)return;
+  function render(){
+    const item=questions[current];answered=false;
+    step.textContent="QUESTION "+(current+1)+" OF "+questions.length;
+    scoreEl.textContent=score+" POINTS";question.textContent=item.q;
+    feedback.textContent="Choose the answer that feels right.";
+    next.disabled=true;next.textContent=current===questions.length-1?"SEE MY RESULT →":"NEXT QUESTION →";
+    options.replaceChildren();
+    item.a.forEach((answer,i)=>{
+      const b=document.createElement("button");b.type="button";b.textContent=answer;
+      b.addEventListener("click",()=>{
+        if(answered)return;answered=true;const correct=i===item.correct;if(correct)score++;
+        [...options.children].forEach((el,j)=>{el.disabled=true;if(j===item.correct)el.classList.add("correct");else if(j===i)el.classList.add("incorrect");});
+        feedback.textContent=correct?item.why:"A thoughtful try! "+item.why;
+        scoreEl.textContent=score+" POINTS";next.disabled=false;
+      });
+      options.appendChild(b);
+    });
+  }
+  next.addEventListener("click",()=>{
+    if(!answered)return;
+    if(current<questions.length-1){current++;render();return;}
+    step.textContent="CELEBRATION COMPLETE";question.textContent="You scored "+score+" out of 3!";
+    options.replaceChildren();feedback.textContent="Thanks for playing — the best answer is always to celebrate the people who make life brighter. ❤️";
+    next.textContent="PLAY AGAIN ↻";next.disabled=false;
+    next.onclick=()=>{current=0;score=0;next.onclick=null;render();};
+  });
+  render();
+})();
+
 /* Birthday Party Pop — quick, touch-friendly celebration game */
 (() => {
   "use strict";
