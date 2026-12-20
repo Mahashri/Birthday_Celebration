@@ -52,3 +52,38 @@ img{max-width:100%}
   .portrait-stage{width:100%;padding:14px 12px 48px}
   .memory-image{aspect-ratio:4/3}
 }
+
+
+/* Full-viewport mobile layout: remove the narrow page column */
+html,body{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+body{
+  margin:0;
+  overflow-x:hidden;
+}
+@media(max-width:720px){
+  .topline,
+  .hero,
+  .countdown,
+  .section-wrap,
+  .quote-section,
+  .gallery,
+  .wishes,
+  footer{
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+  }
+  .hero,.countdown,.section-wrap,.quote-section,.gallery,.wishes{
+    box-sizing:border-box;
+  }
+  .hero-layout,
+  .memory-grid,
+  .wish-panel{
+    max-width:100%;
+  }
+}
