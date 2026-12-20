@@ -1,21 +1,18 @@
 # ✦ The Captain Cool Celebration
 
-A premium, responsive birthday tribute website dedicated to **Naveen Anna** — our Manager, Mentor, Brother, Guide and Well-wisher. Designed around a refined midnight-and-champagne visual identity for a Christmas Day birthday celebration.
+A premium, responsive birthday tribute website dedicated to **Naveen Anna** — our Manager, Mentor, Brother, Guide and Well-wisher. Built around a midnight-and-champagne visual identity for a Christmas Day birthday.
 
-## Experience highlights
-
-- Cinematic hero section featuring the real portrait at `assets/Naveen.jpg`.
-- Premium typography, editorial spacing, gold detailing and layered atmospheric backgrounds.
-- Subtle canvas star particles, orbit rings, portrait shine and entrance motion.
-- Live countdown to December 25, 2026, India Standard Time.
-- Five role cards with hover interactions.
-- Full-width appreciation quote and interactive birthday wish reveal.
+## Highlights
+- Uses the actual portrait at `assets/Naveen.jpg`.
+- Cinematic hero, premium typography, layered backgrounds and polished spacing.
+- Lightweight canvas star particles, orbit rings, portrait shine and entrance animation.
+- Live countdown to December 25, 2026 (India Standard Time).
+- Five appreciation cards, team tribute, quote section and interactive birthday wish.
 - Responsive desktop, tablet and mobile layouts.
-- Reduced-motion preference support.
-- Lightweight static site: HTML, CSS and vanilla JavaScript; no backend or build step.
+- Respects reduced-motion accessibility preferences.
+- Plain HTML, CSS and vanilla JavaScript. No backend, build process or heavy framework.
 
-## Project structure
-
+## Structure
 ```text
 Birthday_Celebration/
 ├── index.html
@@ -28,26 +25,19 @@ Birthday_Celebration/
 ```
 
 ## Run locally
-
-Open `index.html` directly, or run a local server:
-
+Open `index.html` in a browser, or run:
 ```bash
 python -m http.server 8000
 ```
-
-Then open `http://localhost:8000`.
+Then visit `http://localhost:8000`.
 
 ## Personalize
+- Replace `assets/Naveen.jpg` to change the portrait (keep its filename).
+- Update the target date in `script.js` and date labels in `index.html`.
+- Edit the tribute and appreciation copy in `index.html`.
+- Adjust design tokens at the top of `styles.css`.
 
-- Replace `assets/Naveen.jpg` to change the portrait (keep the same filename).
-- Update the target date in `script.js` and the date labels in `index.html`.
-- Update the tribute copy and role descriptions in `index.html`.
-- Adjust the design tokens at the top of `styles.css`.
-
-## Deploy with GitHub Pages
-
-In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-
----
+## GitHub Pages
+Open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 
 Made with respect, gratitude and birthday cheer. ❤️
