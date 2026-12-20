@@ -11,32 +11,40 @@ const button=document.getElementById("surpriseButton"),message=document.getEleme
 if(button&&message)button.addEventListener("click",()=>{message.hidden=false;button.textContent="A WISH FROM THE HEART ✦";button.disabled=true;message.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
 })();
 
-/* Respectful celebration mini-games */
+/* Birthday Party Pop — quick, touch-friendly celebration game */
 (() => {
   "use strict";
-  const board=document.getElementById("memoryBoard");
-  if(board){
-    const symbols={kindness:"♡",guidance:"✧",laughter:"☼",support:"✦"};
-    const tiles=[...board.querySelectorAll(".memory-tile")];
-    const movesEl=document.getElementById("memoryMoves");
-    const pairsEl=document.getElementById("memoryPairs");
-    const feedback=document.getElementById("memoryFeedback");
-    const reset=document.getElementById("resetMemory");
-    let first=null,locked=false,moves=0,pairs=0,turn=0;
-    function shuffle(){const values=tiles.map(t=>t.dataset.pair);for(let i=values.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}tiles.forEach((tile,i)=>{tile.dataset.pair=values[i];tile.textContent="✦";tile.className="memory-tile";tile.disabled=false;});first=null;locked=false;moves=0;pairs=0;turn++;movesEl.textContent="Moves: 0";pairsEl.textContent="Pairs: 0 / 4";feedback.textContent="Find all four pairs. Take your time!";}
-    tiles.forEach(tile=>tile.addEventListener("click",()=>{if(locked||tile.classList.contains("is-revealed")||tile.classList.contains("is-matched"))return;tile.textContent=symbols[tile.dataset.pair];tile.classList.add("is-revealed");if(!first){first=tile;return;}moves++;movesEl.textContent="Moves: "+moves;if(first.dataset.pair===tile.dataset.pair){first.classList.remove("is-revealed");tile.classList.remove("is-revealed");first.classList.add("is-matched");tile.classList.add("is-matched");first.disabled=true;tile.disabled=true;first=null;pairs++;pairsEl.textContent="Pairs: "+pairs+" / 4";feedback.textContent=pairs===4?"Beautiful! Four pairs, and a whole lot of good qualities. ✨":"A lovely match! Keep going.";if(pairs===4)feedback.textContent="Perfect match! A celebration of kindness, guidance, laughter and support. ✨";}else{const previous=first;first=null;locked=true;feedback.textContent="Not quite — no rush, give it another try.";window.setTimeout(()=>{previous.textContent="✦";tile.textContent="✦";previous.classList.remove("is-revealed");tile.classList.remove("is-revealed");locked=false;},750);}}));
-    reset.addEventListener("click",shuffle);shuffle();
+  const play=document.getElementById("partyPlay"),again=document.getElementById("partyAgain");
+  const target=document.getElementById("partyTarget"),start=document.getElementById("partyStart");
+  const result=document.getElementById("partyResult"),timeEl=document.getElementById("partyTime");
+  const scoreEl=document.getElementById("partyScore"),comboEl=document.getElementById("partyCombo");
+  const feedback=document.getElementById("partyFeedback"),arena=document.getElementById("partyArena");
+  if(!play||!target||!arena)return;
+  const treats=["🧁","🎂","🍩","🍓","🍬","🎁","🍰","🍭"];
+  let score=0,combo=0,left=20,clock=null,active=false;
+  function moveTreat(){
+    const pad=42,rect=arena.getBoundingClientRect();
+    target.style.left=(pad+Math.random()*Math.max(0,rect.width-pad*2))+"px";
+    target.style.top=(pad+Math.random()*Math.max(0,rect.height-pad*2))+"px";
+    target.textContent=treats[Math.floor(Math.random()*treats.length)];
   }
-  const quiz=document.getElementById("kindnessQuiz");
-  if(quiz){
-    const questions=[
-      {q:"What makes a leader truly memorable?",a:["Having all the answers","Helping others grow with confidence","Taking all the credit"],correct:1,why:"Exactly — great leaders make room for others to shine."},
-      {q:"What turns a team into a close-knit family?",a:["Listening and showing care","Only celebrating big wins","Never asking for help"],correct:0,why:"Yes! Small acts of care build the strongest bonds."},
-      {q:"What is the best birthday gift for someone who inspires us?",a:["A little more work","A sincere thank-you and good wishes","A very serious meeting"],correct:1,why:"Perfect. Gratitude, happiness and a day full of smiles."}
-    ];
-    let current=0,score=0,answered=false;
-    const step=document.getElementById("quizStep"),scoreEl=document.getElementById("quizScore"),question=document.getElementById("quizQuestion"),options=document.getElementById("quizOptions"),feedback=document.getElementById("quizFeedback"),next=document.getElementById("quizNext");
-    function render(){const item=questions[current];answered=false;step.textContent="QUESTION "+(current+1)+" OF "+questions.length;scoreEl.textContent=score+" POINTS";question.textContent=item.q;feedback.textContent="Choose the answer that feels right.";next.disabled=true;next.textContent=current===questions.length-1?"SEE MY RESULT →":"NEXT QUESTION →";options.innerHTML="";item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.textContent=answer;b.addEventListener("click",()=>{if(answered)return;answered=true;const correct=i===item.correct;if(correct)score++;[...options.children].forEach((el,j)=>{el.disabled=true;if(j===item.correct)el.classList.add("correct");else if(j===i)el.classList.add("incorrect");});feedback.textContent=correct?item.why:"A thoughtful try! "+item.why;scoreEl.textContent=score+" POINTS";next.disabled=false;});options.appendChild(b);});}
-    next.addEventListener("click",()=>{if(!answered)return;if(current<questions.length-1){current++;render();}else{step.textContent="CELEBRATION COMPLETE";question.textContent="You scored "+score+" out of 3!";options.innerHTML="";feedback.textContent="Thanks for playing — the best answer is always to celebrate the people who make life brighter. ❤️";next.textContent="PLAY AGAIN ↻";next.disabled=false;next.onclick=()=>{current=0;score=0;next.onclick=null;render();};}});render();
+  function finish(){
+    active=false;clearInterval(clock);target.hidden=true;result.hidden=false;
+    const line=score>=25?"Birthday superstar! You brought the party! 🏆":score>=12?"Fantastic catching! The celebration is brighter already! ✨":"A lovely start — every celebration is better with you! ❤️";
+    result.innerHTML="<span>🎊</span><strong>"+score+" points!</strong><p>"+line+"</p>";
+    feedback.textContent="Time’s up! Want another round?";
   }
+  function begin(){
+    clearInterval(clock);score=0;combo=0;left=20;active=true;
+    scoreEl.textContent="0";comboEl.textContent="0";timeEl.textContent="20";
+    start.hidden=true;result.hidden=true;target.hidden=false;
+    feedback.textContent="Go, go, go! Catch those treats!";
+    moveTreat();clock=setInterval(()=>{left--;timeEl.textContent=String(left);if(left<=0)finish();},1000);
+  }
+  target.addEventListener("click",()=>{
+    if(!active)return;score+=1+Math.min(combo,4);combo++;scoreEl.textContent=String(score);comboEl.textContent=String(combo);
+    feedback.textContent=combo>=5?"Amazing streak! Keep that party going! 🔥":"Yum! Nice catch! 🎉";
+    moveTreat();
+  });
+  play.addEventListener("click",begin);again.addEventListener("click",()=>{active=false;clearInterval(clock);target.hidden=true;result.hidden=true;start.hidden=false;score=0;combo=0;left=20;scoreEl.textContent="0";comboEl.textContent="0";timeEl.textContent="20";feedback.textContent="Every tap brings another reason to celebrate!";});
 })();
