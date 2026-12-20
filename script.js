@@ -53,40 +53,53 @@ if(button&&message)button.addEventListener("click",()=>{message.hidden=false;but
   render();
 })();
 
-/* Birthday Party Pop — quick, touch-friendly celebration game */
+/* Captain Cool Celebration Wheel — thoughtful, inclusive team moments */
 (() => {
   "use strict";
-  const play=document.getElementById("partyPlay"),again=document.getElementById("partyAgain");
-  const target=document.getElementById("partyTarget"),start=document.getElementById("partyStart");
-  const result=document.getElementById("partyResult"),timeEl=document.getElementById("partyTime");
-  const scoreEl=document.getElementById("partyScore"),comboEl=document.getElementById("partyCombo");
-  const feedback=document.getElementById("partyFeedback"),arena=document.getElementById("partyArena");
-  if(!play||!target||!arena)return;
-  const treats=["🧁","🎂","🍩","🍓","🍬","🎁","🍰","🍭"];
-  let score=0,combo=0,left=20,clock=null,active=false;
-  function moveTreat(){
-    const pad=42,rect=arena.getBoundingClientRect();
-    target.style.left=(pad+Math.random()*Math.max(0,rect.width-pad*2))+"px";
-    target.style.top=(pad+Math.random()*Math.max(0,rect.height-pad*2))+"px";
-    target.textContent=treats[Math.floor(Math.random()*treats.length)];
+  const wheel=document.getElementById("celebrationWheel");
+  const spin=document.getElementById("partyPlay");
+  const again=document.getElementById("partyAgain");
+  const title=document.getElementById("wheelTitle");
+  const description=document.getElementById("wheelDescription");
+  const feedback=document.getElementById("partyFeedback");
+  if(!wheel||!spin||!again||!title||!description||!feedback)return;
+
+  const moments=[
+    {title:"A moment of appreciation",description:"Share one thing you genuinely appreciate about Captain Cool’s leadership."},
+    {title:"Team memory lane",description:"Recall a happy or memorable moment the team has shared together."},
+    {title:"Words that inspire",description:"Offer a few warm words about the encouragement and confidence he brings to the team."},
+    {title:"A team toast",description:"Raise an imaginary glass to good health, happiness and many more milestones."},
+    {title:"The group photo",description:"Capture a cheerful team photo to remember this celebration."},
+    {title:"A wish for the year ahead",description:"Share one thoughtful wish for a wonderful year filled with success and happiness."},
+    {title:"Celebrate a strength",description:"Name a leadership quality that makes a positive difference to the people around him."},
+    {title:"Pass the smile",description:"Invite the team to share a quick birthday wish or a favourite positive memory."}
+  ];
+  let rotation=0,busy=false;
+  const colors=["#e7bd78","#18334b","#d8a85f","#263f56","#f0d49b","#1a2d43","#c99552","#314b61"];
+  wheel.style.background="conic-gradient("+moments.map((_,i)=>colors[i]+" "+(i*45)+"deg "+((i+1)*45)+"deg").join(",")+")";
+  wheel.innerHTML='<span class="wheel-center">CC</span>'+moments.map((m,i)=>'<span class="wheel-label wheel-label-'+i+'">'+["APPRECIATE","MEMORY","INSPIRE","TOAST","PHOTO","WISH","STRENGTH","SMILE"][i]+'</span>').join("");
+  function spinWheel(){
+    if(busy)return;
+    busy=true;spin.disabled=true;again.disabled=true;
+    title.textContent="The wheel is spinning…";
+    description.textContent="A little celebration moment is on its way.";
+    feedback.textContent="Here comes a moment worth remembering ✨";
+    const chosen=Math.floor(Math.random()*moments.length);
+    const segmentCenter=chosen*45+22.5;
+    const current=((rotation%360)+360)%360;
+    const desired=(360-segmentCenter+360)%360;
+    const delta=(desired-current+360)%360;
+    rotation+=360*6+delta;
+    wheel.style.transform="rotate("+rotation+"deg)";
+    wheel.classList.add("is-spinning");
+    window.setTimeout(()=>{
+      wheel.classList.remove("is-spinning");
+      title.textContent=moments[chosen].title;
+      description.textContent=moments[chosen].description;
+      feedback.textContent="A lovely way to make the celebration personal. ❤️";
+      busy=false;spin.disabled=false;again.disabled=false;
+    },4200);
   }
-  function finish(){
-    active=false;clearInterval(clock);target.hidden=true;result.hidden=false;
-    const line=score>=25?"Birthday superstar! You brought the party! 🏆":score>=12?"Fantastic catching! The celebration is brighter already! ✨":"A lovely start — every celebration is better with you! ❤️";
-    result.innerHTML="<span>🎊</span><strong>"+score+" points!</strong><p>"+line+"</p>";
-    feedback.textContent="Time’s up! Want another round?";
-  }
-  function begin(){
-    clearInterval(clock);score=0;combo=0;left=20;active=true;
-    scoreEl.textContent="0";comboEl.textContent="0";timeEl.textContent="20";
-    start.hidden=true;result.hidden=true;target.hidden=false;
-    feedback.textContent="Go, go, go! Catch those treats!";
-    moveTreat();clock=setInterval(()=>{left--;timeEl.textContent=String(left);if(left<=0)finish();},1000);
-  }
-  target.addEventListener("click",()=>{
-    if(!active)return;score+=1+Math.min(combo,4);combo++;scoreEl.textContent=String(score);comboEl.textContent=String(combo);
-    feedback.textContent=combo>=5?"Amazing streak! Keep that party going! 🔥":"Yum! Nice catch! 🎉";
-    moveTreat();
-  });
-  play.addEventListener("click",begin);again.addEventListener("click",()=>{active=false;clearInterval(clock);target.hidden=true;result.hidden=true;start.hidden=false;score=0;combo=0;left=20;scoreEl.textContent="0";comboEl.textContent="0";timeEl.textContent="20";feedback.textContent="Every tap brings another reason to celebrate!";});
+  spin.addEventListener("click",spinWheel);
+  again.addEventListener("click",spinWheel);
 })();
