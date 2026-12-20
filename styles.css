@@ -87,3 +87,50 @@ body{
     max-width:100%;
   }
 }
+
+
+/* Cake-cutting celebration illustration */
+.cake-celebration,.games-section{padding-top:92px;padding-bottom:92px}
+.cake-stage{position:relative;max-width:900px;margin:44px auto 0;padding:34px 24px 28px;overflow:hidden;border:1px solid rgba(222,184,112,.34);background:radial-gradient(ellipse at 50% 80%,rgba(190,137,68,.14),transparent 52%),linear-gradient(145deg,#142238,#09111e 72%);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.cake-stage:before,.cake-stage:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(230,192,124,.12);border-radius:50%;pointer-events:none}
+.cake-stage:before{top:-160px;left:-100px}.cake-stage:after{right:-130px;bottom:-175px}
+.cake-stage-label{position:relative;z-index:1;display:flex;justify-content:center;gap:13px;align-items:center;color:var(--gold);font-size:9px;letter-spacing:3px;text-align:center}
+.cake-stage-glow{position:absolute;width:45%;height:130px;left:27.5%;bottom:65px;background:#d9a75e;filter:blur(75px);opacity:.12}
+.cake-scene{position:relative;z-index:1;display:block;width:100%;max-width:760px;height:auto;margin:4px auto 0;overflow:visible}
+.scene-clap{transform-box:fill-box;transform-origin:center bottom;animation:gentle-clap 1s ease-in-out infinite alternate}
+.clap-right{animation-delay:.25s}
+.cutting-arm{animation:cut-cake 2.4s ease-in-out infinite}
+.candle-flame{transform-origin:379px 230px;animation:flame-flicker .8s ease-in-out infinite alternate}
+@keyframes gentle-clap{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.012)}}
+@keyframes cut-cake{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,5px)}}
+@keyframes flame-flicker{from{transform:rotate(-5deg) scale(.94)}to{transform:rotate(5deg) scale(1.06)}}
+.cake-stage-caption{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;text-align:center;padding-top:4px}
+.cake-stage-caption strong{font:500 clamp(20px,3vw,27px) var(--serif);color:#f3dfb8}
+.cake-stage-caption span{font-size:13px;color:#aab4c2;line-height:1.7}
+.games-section{padding-top:28px}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.game-card{min-width:0;padding:28px;border:1px solid rgba(222,184,112,.24);background:linear-gradient(150deg,rgba(22,37,57,.96),rgba(10,18,31,.96));box-shadow:0 16px 45px rgba(0,0,0,.16)}
+.game-number{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.game-symbol{font-size:30px;color:#eac783;margin:18px 0 8px}
+.game-card h3{font:500 27px var(--serif);color:#f2e1c2;margin:0 0 10px}
+.game-card>p{font-size:13px;line-height:1.8;color:#aab4c2;margin:0 0 22px}
+.memory-game,.quiz-box{padding:16px;background:rgba(3,9,18,.38);border:1px solid rgba(222,184,112,.14)}
+.memory-game-top,.quiz-progress{display:flex;justify-content:space-between;gap:10px;color:#d7bd8b;font-size:10px;letter-spacing:1px;margin-bottom:14px}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.memory-tile{min-width:0;aspect-ratio:1;border:1px solid rgba(222,184,112,.36);background:linear-gradient(145deg,#1b2b40,#101b2b);color:#eac783;font-size:21px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.memory-tile:hover{transform:translateY(-2px);border-color:#eac783}
+.memory-tile.is-revealed,.memory-tile.is-matched{background:#e6c17e;color:#172033;border-color:#f5d99f}
+.memory-tile.is-matched{opacity:.62;cursor:default}
+.game-feedback{min-height:38px;margin:12px 0 8px;color:#c2cad4;font-size:12px;line-height:1.6}
+.game-reset{border:1px solid rgba(222,184,112,.5);background:transparent;color:#e8c47f;padding:11px 14px;font-size:9px;letter-spacing:1.6px;cursor:pointer;transition:background .2s,color .2s}
+.game-reset:hover:not(:disabled){background:#e8c47f;color:#101a29}
+.game-reset:disabled{opacity:.4;cursor:not-allowed}
+.quiz-box h4{font:500 20px/1.4 var(--serif);color:#f1dfbb;margin:8px 0 16px}
+.quiz-options{display:grid;gap:8px}
+.quiz-options button{padding:12px 13px;text-align:left;border:1px solid rgba(222,184,112,.22);background:#111e30;color:#c5ced8;font-size:12px;line-height:1.5;cursor:pointer;transition:border-color .2s,background .2s}
+.quiz-options button:hover:not(:disabled){border-color:#e8c47f}
+.quiz-options button.correct{background:rgba(99,143,111,.2);border-color:#8bb99a;color:#d9f0df}
+.quiz-options button.incorrect{background:rgba(177,103,83,.16);border-color:#c58b7a;color:#f2d0c5}
+.games-footnote{text-align:center;color:#aab4c2;font-size:11px;letter-spacing:.5px;margin-top:25px}
+@media(max-width:720px){.cake-celebration,.games-section{padding-top:65px;padding-bottom:65px}.cake-stage{margin-top:30px;padding:25px 8px 22px}.cake-stage-label{font-size:8px;letter-spacing:1.8px}.cake-scene{width:100%;margin:12px auto 4px}.cake-stage-caption{padding:4px 12px 0}.cake-stage-caption span{font-size:12px}.games-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.game-card{padding:21px 17px}.memory-board{gap:7px}.memory-tile{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.scene-clap,.cutting-arm,.candle-flame{animation:none!important}}
