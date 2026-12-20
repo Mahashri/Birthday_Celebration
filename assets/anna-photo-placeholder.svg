@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
-<title id="title">Captain Cool birthday portrait placeholder</title><desc id="desc">A festive placeholder indicating where to add the birthday celebrant's photograph.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#243955"/><stop offset="1" stop-color="#101a2c"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe5a0"/><stop offset="1" stop-color="#d9a944"/></linearGradient></defs>
-<rect width="720" height="960" fill="url(#bg)"/><g fill="#fff" opacity=".7" font-size="25"><text x="80" y="110">✦</text><text x="590" y="190">❄</text><text x="120" y="780">✧</text><text x="570" y="720">✦</text></g>
-<circle cx="360" cy="340" r="128" fill="#b97852"/><path d="M232 333c0-126 61-190 132-190 96 0 152 70 150 185-35-36-74-51-125-51-53 0-108 24-157 56z" fill="#20232c"/>
-<path d="M100 880c8-235 105-354 260-354s252 119 260 354" fill="#334b69" stroke="#f5c96a" stroke-width="10"/>
-<path d="M305 402q55 35 110 0" fill="none" stroke="#623a2c" stroke-width="9" stroke-linecap="round"/>
-<text x="360" y="735" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="42">CAPTAIN COOL</text><text x="360" y="790" text-anchor="middle" fill="#fff8e9" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">ADD ANNA'S PHOTO HERE</text>
-</svg>
